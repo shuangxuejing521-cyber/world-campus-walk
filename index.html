@@ -48,6 +48,8 @@ body.campus #tag{display:none}
 #panel{position:absolute;left:16px;top:84px;width:310px;max-height:calc(100% - 96px);overflow:auto;background:rgba(18,35,47,.94);border:1px solid var(--line);border-radius:10px;padding:16px;display:flex;flex-direction:column;gap:12px}
 #panel p{margin:0;color:var(--muted);font-size:13px}
 #panel h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0;font-weight:700}
+.hufs-links{border:1px solid var(--line);border-radius:8px;padding:8px 10px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 12px}
+.hufs-links a{color:var(--teal);font-size:13px;display:inline-flex;align-items:center;min-height:32px}
 #count{font-size:12px;color:var(--muted)}
 #uniFilter{width:100%;font:inherit;font-size:14px;color:var(--ink);background:var(--space);border:1px solid var(--line);border-radius:6px;padding:7px 10px}
 ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
@@ -117,6 +119,10 @@ body.campus #credit{bottom:auto;top:60px}
 
 <aside id="panel">
   <p data-t="intro"></p>
+  <div class="hufs-links" aria-label="韩外大官方公开资源">
+    <a href="https://www.hufs.ac.kr/sites/hufs/campus3d/index.html?campus=seoul" target="_blank" rel="noopener noreferrer" data-t="hufsTour">韩外大官方 3D 导览 ↗</a>
+    <a href="https://www.hufs.ac.kr/campusMap/hufs/view.do" target="_blank" rel="noopener noreferrer" data-t="hufsMap">官方 2D 地图 ↗</a>
+  </div>
   <h2 data-t="campuses"></h2>
   <div id="count"></div>
   <input id="uniFilter" type="search" autocomplete="off">
@@ -157,7 +163,7 @@ const SITE={founder:"景双雪 Jing Shuangxue",repo:"https://github.com/shuangxu
 
 /* ---------- text ---------- */
 const T={
- zh:{title:"世界校园漫游",tag:"你的校园，由你来建。让世界看见你们的水平。",back:"← 返回地球",walk:"步行",air:"俯瞰",
+ zh:{hufsTour:"韩外大官方 3D 导览 ↗",hufsMap:"官方 2D 地图 ↗",hufsLinks:"韩外大官方公开资源",title:"世界校园漫游",tag:"你的校园，由你来建。让世界看见你们的水平。",back:"← 返回地球",walk:"步行",air:"俯瞰",
   intro:"很多人一生都没有机会走进自己梦想中的大学。世界校园漫游想让每一个去不了的人，也能在线上走进那所校园。每所大学的校园由它自己的学生来建；现在可以走进的是韩国外国语大学的示范校园，由创始人制作。",
   campuses:"校园",enter:"进入",claim:"认领",find:"搜索大学或城市",none:"没有找到这所学校",count:"可以走进去的 {o} 所；另有 {m} 个地点尚无团队，这些学校未参与本项目",
   joinH:"加入你的学校",join1:"用任何方式建：手工建模、扫描、Minecraft、游戏引擎都可以",join2:"交来模型文件，最好是 GLB，其他格式我们帮忙转换",join3:"版权归你们，默认只授权本站展示，随时可以要求下架",
@@ -166,7 +172,7 @@ const T={
   credit:"建筑与道路数据 © OpenStreetMap 贡献者 · 外观、车辆和行人由程序生成，部分楼高为估算",err:"这台设备无法显示 3D 画面（WebGL 不可用）。",
   founder:"创始人",who:"韩国外国语大学中语中文系博士生",indep:"个人发起、志愿运营的非商业项目，尚未注册为机构，没有经费和收入，不放广告。与各大学无隶属关系，不代表任何机构。",rights:"权利与许可",demoBy:"示范校园：由创始人用 OpenStreetMap 数据和程序生成，外观参照实景照片，只做室外。欢迎韩外大同学组队接手完善。",
   claimH:"认领这所校园",claim1:"在 GitHub 仓库里填写“认领校园”表单，写上学校和团队。",claim2:"用你们喜欢的任何方式建模。需要的话，我们可以先给一份 OpenStreetMap 白模当起点。",claim3:"完成后提交模型文件，审核通过即上线，页面署上团队名字。",repoBtn:"去 GitHub 认领",close:"关闭",improve:"这所校园目前是自动生成的白模。想由你们的团队来完善它吗？"},
- ko:{title:"세계 캠퍼스 산책",tag:"우리 캠퍼스는 우리가 만든다. 우리 학교의 실력을 세계에 보여 주세요.",back:"← 지구본으로",walk:"걷기",air:"조감",
+ ko:{hufsTour:"한국외대 공식 3D 캠퍼스 투어 ↗",hufsMap:"공식 2D 캠퍼스맵 ↗",hufsLinks:"한국외대 공식 공개 자료",title:"세계 캠퍼스 산책",tag:"우리 캠퍼스는 우리가 만든다. 우리 학교의 실력을 세계에 보여 주세요.",back:"← 지구본으로",walk:"걷기",air:"조감",
   intro:"많은 사람이 평생 꿈꾸던 대학에 가 보지 못합니다. 세계 캠퍼스 산책은 가 볼 수 없는 누구라도 온라인으로 그 캠퍼스에 들어갈 수 있게 하려 합니다. 모든 캠퍼스는 그 학교 학생들이 직접 만들며, 지금은 설립자가 만든 한국외국어대학교 시범 캠퍼스를 걸어 볼 수 있습니다.",
   campuses:"캠퍼스",enter:"입장",claim:"맡기",find:"대학 또는 도시 검색",none:"해당 학교를 찾지 못했습니다",count:"걸을 수 있는 곳 {o}곳 · 아직 팀이 없는 곳 {m}곳(이 학교들은 프로젝트에 참여하지 않았습니다)",
   joinH:"우리 학교 추가하기",join1:"어떤 방식이든 좋습니다: 직접 모델링, 스캔, 마인크래프트, 게임 엔진",join2:"모델 파일 제출, GLB가 가장 좋고 다른 형식은 변환을 도와드립니다",join3:"저작권은 여러분에게 있고, 기본적으로 이 사이트 게시만 허락하며, 언제든 삭제 요청 가능",
@@ -175,7 +181,7 @@ const T={
   credit:"건물·도로 데이터 © OpenStreetMap 기여자 · 외관·차량·보행자는 프로그램으로 생성, 일부 높이는 추정",err:"이 기기에서는 3D 화면을 표시할 수 없습니다 (WebGL 사용 불가).",
   founder:"설립자",who:"한국외국어대학교 대학원 중어중문학과 박사과정",indep:"개인이 시작해 자원봉사로 운영하는 비상업 프로젝트입니다. 기관으로 등록되어 있지 않고, 예산·수입·광고가 없습니다. 어떤 대학과도 소속 관계가 없으며 어떤 기관도 대표하지 않습니다.",rights:"권리와 이용 허락",demoBy:"시범 캠퍼스: 설립자가 OpenStreetMap 데이터와 프로그램으로 만들었고, 외관은 실제 사진을 참고했으며, 건물 외부만 만들었습니다. 한국외대 학생 팀의 참여를 환영합니다.",
   claimH:"이 캠퍼스 맡기",claim1:"GitHub 저장소에서 ‘캠퍼스 맡기’ 양식에 학교와 팀을 적어 주세요.",claim2:"원하는 방식으로 모델링하세요. 필요하면 OpenStreetMap 화이트 모델을 출발점으로 드립니다.",claim3:"완성한 모델 파일을 제출하면 검토 후 공개되고, 페이지에 팀 이름이 표시됩니다.",repoBtn:"GitHub에서 맡기",close:"닫기",improve:"이 캠퍼스는 지금 자동 생성된 화이트 모델입니다. 여러분 팀이 다듬어 보시겠어요?"},
- en:{title:"World Campus Walk",tag:"Your campus, built by you. Show the world what your university can do.",back:"← Back to globe",walk:"Walk",air:"Aerial",
+ en:{hufsTour:"Official HUFS 3D campus tour ↗",hufsMap:"Official 2D campus map ↗",hufsLinks:"Official HUFS public resources",title:"World Campus Walk",tag:"Your campus, built by you. Show the world what your university can do.",back:"← Back to globe",walk:"Walk",air:"Aerial",
   intro:"Many people never get the chance to visit the university they dream of. World Campus Walk wants everyone who cannot go to be able to walk in online. Every campus is built by its own students; for now you can walk into a demonstration campus of HUFS made by the founder.",
   campuses:"Campuses",enter:"Enter",claim:"Claim",find:"Search a university or city",none:"No university matches",count:"{o} walkable · {m} locations with no team yet (these universities do not take part in the project)",
   joinH:"Add your campus",join1:"Build it any way: hand modelling, scanning, Minecraft, game engines",join2:"Send the model file. GLB is best; we help convert other formats",join3:"You keep the copyright; by default we may only display it here, and you can ask for removal at any time",
@@ -822,6 +828,7 @@ $("uniFilter").addEventListener("input",renderList);
 function applyText(){
   document.documentElement.lang=lang==="zh"?"zh":lang;
   document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));
+  document.querySelector(".hufs-links").setAttribute("aria-label",t("hufsLinks"));
   document.querySelectorAll("#langSeg button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.l===lang)));
   const cu=cur?uniById(cur.C.id):null;
   $("title").textContent=cu?cu[lang][0]:t("title");
